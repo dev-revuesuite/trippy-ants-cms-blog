@@ -13,8 +13,8 @@ export function SiteFooter() {
           </div>
           <div className="flex flex-wrap gap-[18px]">
             <a href={MAIN_SITE_URL} className="hover:text-ink">Home</a>
-            <a href={`${MAIN_SITE_URL}/work`} className="hover:text-ink">Work</a>
-            <a href={`${MAIN_SITE_URL}/#connect`} className="hover:text-ink">Connect</a>
+            <a href={`${MAIN_SITE_URL}/#work`} className="hover:text-ink">Work</a>
+            <a href={`${MAIN_SITE_URL}/#contact`} className="hover:text-ink">Connect</a>
             <Link href="/sitemap.xml" className="hover:text-ink">Sitemap</Link>
             <Link href="/rss.xml" className="hover:text-ink">RSS</Link>
           </div>
