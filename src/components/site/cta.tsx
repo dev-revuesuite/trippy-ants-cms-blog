@@ -14,7 +14,7 @@ export function NewsletterCTA() {
           </p>
         </div>
         <a
-          href={`${MAIN_SITE_URL}/#connect`}
+          href={`${MAIN_SITE_URL}/#contact`}
           className="rounded-full bg-highlight px-[22px] py-2.5 text-[13px] font-medium text-ink transition-opacity hover:opacity-90"
         >
           Connect now →
@@ -32,7 +32,7 @@ export function InlineCTA() {
           <p className="headline-serif text-lg">Work with Trippy Ants</p>
           <p className="text-sm text-stone">Branding, UI/UX, packaging, and visual design that tells your story.</p>
         </div>
-        <a href={`${MAIN_SITE_URL}/#connect`} className="btn-mock-dark shrink-0">
+        <a href={`${MAIN_SITE_URL}/#contact`} className="btn-mock-dark shrink-0">
           Get in touch →
         </a>
       </div>

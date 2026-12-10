@@ -17,7 +17,9 @@ export interface SeoInput {
 }
 
 export function buildMetadata(s: SeoInput): Metadata {
-  const url = s.canonical || absoluteUrl(s.path);
+  // Posts published while the blog lived on blog.trippyants.com stored that host as their canonical.
+  const storedCanonical = s.canonical?.replace(/^https?:\/\/blog\.trippyants\.com(?=\/|$)/, absoluteUrl('').replace(/\/$/, ''));
+  const url = storedCanonical || absoluteUrl(s.path);
   const image = s.image || absoluteUrl('/og-default.png');
   const description =
     s.description ||

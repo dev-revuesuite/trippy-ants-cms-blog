@@ -28,7 +28,7 @@ export async function SiteHeader() {
             <Search className="mr-1 h-3.5 w-3.5" aria-hidden />
             Search
           </Link>
-          <a href={`${MAIN_SITE_URL}/#connect`} className="btn-mock-dark">
+          <a href={`${MAIN_SITE_URL}/#contact`} className="btn-mock-dark">
             Connect
           </a>
         </div>
