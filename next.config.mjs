@@ -6,8 +6,10 @@ const nextConfig = {
   async redirects() {
     const oldHost = [{ type: 'host', value: 'blog.trippyants.com' }];
     return [
-      { source: '/blogs/:path*', has: oldHost, destination: 'https://www.trippyants.com/blogs/:path*', permanent: true, basePath: false },
-      { source: '/:path*', has: oldHost, destination: 'https://www.trippyants.com/blogs/:path*', permanent: true, basePath: false },
+      // Automation callers still using blog.trippyants.com/api/* stay on the same host (keeps their auth header).
+      { source: '/api/:path*', has: oldHost, destination: '/blogs/api/:path*', permanent: false, basePath: false },
+      { source: '/blogs/:path((?!api/).*)', has: oldHost, destination: 'https://www.trippyants.com/blogs/:path', permanent: true, basePath: false },
+      { source: '/:path((?!blogs/|blogs$).*)', has: oldHost, destination: 'https://www.trippyants.com/blogs/:path', permanent: true, basePath: false },
     ];
   },
   images: {
@@ -20,6 +22,8 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
     serverActions: {
+      // The CMS is reached through the main site's /blogs rewrite.
+      allowedOrigins: ['www.trippyants.com', 'trippyants.com'],
       bodySizeLimit: '4mb',
     },
   },
