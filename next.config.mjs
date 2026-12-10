@@ -8,6 +8,8 @@ const nextConfig = {
     return [
       // Automation callers still using blog.trippyants.com/api/* stay on the same host (keeps their auth header).
       { source: '/api/:path*', has: oldHost, destination: '/blogs/api/:path*', permanent: false, basePath: false },
+      { source: '/', has: oldHost, destination: 'https://www.trippyants.com/blogs', permanent: true, basePath: false },
+      { source: '/blogs', has: oldHost, destination: 'https://www.trippyants.com/blogs', permanent: true, basePath: false },
       { source: '/blogs/:path((?!api/).*)', has: oldHost, destination: 'https://www.trippyants.com/blogs/:path', permanent: true, basePath: false },
       { source: '/:path((?!blogs/|blogs$).*)', has: oldHost, destination: 'https://www.trippyants.com/blogs/:path', permanent: true, basePath: false },
     ];
